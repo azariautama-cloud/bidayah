@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidayah Belajar Arab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, calm classroom; a teacher's handout made digital.
+IDEA: a madrasah notebook with two doors: العامية and الفصحى.
+PICTURE: two large doorway cards with an eight-point star (khatam) pattern.
+COLOUR and TYPE: Bidayah teal + gold on warm paper; Noto Naskh Arabic + Plus Jakarta Sans.
+LAYOUT: home = two doors; lesson = material list + lesson page + quiz at the end.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f1,#0c1918);--card:light-dark(#ffffff,#132624);--ink:light-dark(#1b2523,#e8efec);
+--mute:light-dark(#5b6b67,#9db3ad);--line:light-dark(#e6dece,#25403c);--teal:#0f4c4a;--teal2:light-dark(#1f6f6b,#4fb3a9);
+--gold:#c9a24a;--goldsoft:light-dark(#f5ecd6,#2a2614);--ok:light-dark(#2e7d5b,#5fcf9a);--bad:light-dark(#b23b33,#ff8a7f);
+--okbg:light-dark(#e6f4ec,#163428);--badbg:light-dark(#fbe9e7,#3a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"Noto Naskh Arabic","DejaVu Sans",serif;direction:rtl;unicode-bidi:isolate}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:10px;background:none;border:0;color:#fff;padding:4px 0}
+.logo .ar{font-size:28px;color:var(--gold);font-weight:700;line-height:1}
+.logo span:last-child{font-weight:700;letter-spacing:.5px}
+.nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.nav button{background:transparent;color:#e7efe9;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;min-height:44px}
+.nav button.on{background:var(--gold);border-color:var(--gold);color:#1b1a12;font-weight:700}
+
+/* home */
+.hero{background:var(--teal);color:#fff;padding:clamp(32px,6vw,72px) max(5vw,16px) clamp(40px,7vw,88px);position:relative;overflow:hidden}
+.hero svg.bgpat{position:absolute;inset:0;width:100%;height:100%;opacity:.08}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 12px;text-wrap:balance;max-width:16ch;position:relative}
+.hero p{max-width:60ch;color:#d6e6e2;margin:0 0 32px;position:relative;font-size:17px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,28px);position:relative;max-width:1240px}
+.door{background:linear-gradient(180deg,#145c59,#0b3b39);border:1.5px solid var(--gold);border-radius:180px 180px 18px 18px;padding:56px 28px 28px;text-align:center;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.15);transition:transform .25s}
+.door:hover{transform:translateY(-4px)}
+.door svg{width:84px;height:84px;margin-bottom:6px}
+.door .ar{display:block;font-size:clamp(40px,6vw,60px);color:var(--gold);font-weight:700;line-height:1.3}
+.door b{display:block;font-size:22px;margin:4px 0 6px}
+.door small{display:block;color:#cfe0dc;font-size:15px;max-width:34ch;margin:0 auto 18px}
+.door .go{display:inline-block;background:var(--gold);color:#1b1a12;font-weight:700;border-radius:999px;padding:10px 22px}
+.how{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.how b{display:block;font-size:17px;margin-bottom:4px;color:var(--teal2)}
+.how p{margin:0;color:var(--mute);font-size:15px}
+
+/* lesson layout */
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 64px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.side h2{font-size:14px;color:var(--mute);margin:6px 8px 10px;font-weight:600}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:10px;color:var(--ink);min-height:44px}
+.side button:hover{background:var(--goldsoft)}
+.side button.on{background:var(--teal);color:#fff}
+.side .n{width:30px;height:30px;border-radius:50%;background:var(--goldsoft);color:var(--teal2);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.side button.on .n{background:var(--gold);color:#1b1a12}
+.side .t{flex:1;font-size:14.5px;line-height:1.3}
+.side .done{font-size:12px;color:var(--ok);font-weight:700}
+.side button.on .done{color:#bfeccf}
+
+.lesson{min-width:0}
+.lhead{background:var(--teal);color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:5px solid var(--gold)}
+.lhead small{color:var(--gold);font-weight:700}
+.lhead h1{margin:2px 0 0;font-size:clamp(24px,3.4vw,34px);line-height:1.15;text-wrap:balance}
+.lhead .ar{font-size:clamp(26px,3.6vw,38px);color:var(--gold);line-height:1.6}
+.intro{margin:18px 2px 0;color:var(--mute);max-width:70ch}
+.blk{margin-top:28px}
+.blk h3{font-size:19px;margin:0 0 10px;color:var(--teal2)}
+.note{background:var(--goldsoft);border-inline-start:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0 0;font-size:15px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .ar{font-size:25px;line-height:1.7;text-align:right;order:2}
+.row .id{order:1}
+.row .tr{display:block;font-style:italic;color:var(--teal2);font-size:14px}
+.row.sent{grid-template-columns:minmax(0,1fr)}
+.row.sent .ar{order:0}
+.row.sent .id{order:1;text-align:right;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-inline-end:6px;color:#fff;font-style:normal}
+.t-pro{background:#2e7d5b}.t-kontra{background:#a8463b}.t-opini{background:#b3892f}
+
+/* quiz */
+.quiz{margin-top:40px;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.quiz h2{margin:0 0 4px;font-size:24px}
+.quiz>p{margin:0 0 18px;color:var(--mute)}
+.q{padding:18px 0;border-top:1px dashed var(--line)}
+.q .qt{font-weight:700;margin-bottom:10px;font-size:17px}
+.q .qt .ar{font-size:24px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;text-align:start;color:var(--ink);min-height:52px;display:flex;align-items:center;gap:10px}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt .k{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.opt .ar{font-size:22px;flex:1;text-align:right}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:8px;font-weight:700;font-size:15px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.result{margin-top:20px;border-radius:14px;padding:22px;text-align:center;background:var(--teal);color:#fff}
+.result .big{font-size:clamp(40px,7vw,60px);font-weight:800;color:var(--gold);line-height:1}
+.result p{margin:8px 0 14px;color:#dbe9e5}
+.meter{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;max-width:360px;margin:12px auto 0}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .6s}
+.btn{background:var(--gold);color:#1b1a12;border:0;border-radius:999px;padding:12px 22px;font-weight:700;min-height:44px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);margin-inline-start:8px}
+.pending{color:var(--mute);font-size:15px;margin-top:16px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px}
+
+@media(min-width:1000px){.rows.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rows.g2 .row:nth-child(2){border-top:0}.rows.g2 .row:nth-child(even){border-inline-start:1px solid var(--line)}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;overflow-x:auto;gap:6px;padding:8px}.side h2{display:none}.side button{flex:none;width:auto;padding:8px 12px}.side .t{white-space:nowrap}}
+@media(max-width:600px){.doors{grid-template-columns:minmax(0,1fr)}.door{padding-top:40px}.how{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .ar{order:0}.row .id{text-align:right}.opts{grid-template-columns:minmax(0,1fr)}.btn.ghost{margin:10px 0 0}.nav{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="logo" id="logo" aria-label="Beranda Bidayah"><span class="ar">بِدَايَة</span><span>Bidayah</span></button>
+  <nav class="nav">
+    <button id="nb-home">Beranda</button>
+    <button id="nb-ammiyah">Ammiyah</button>
+    <button id="nb-fushah">Fushah</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>Komunitas Bidayah · Kelas private &amp; jama'i bahasa Arab fushah dan ammiyah</footer>
+
+<script>
+{
+const STAR='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#c9a24a" stroke-width="3"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="12"/></g></svg>';
+
+// row: [arab, transliterasi, arti]
+const AMMIYAH={name:"Ammiyah Saudi",ar:"العامية السعودية",items:[
+{t:"Dhamir & Penggunaannya",ar:"الضمائر",intro:"Dhamir adalah kata ganti orang. Dalam ammiyah Saudi, bentuk mutsanna (dua) dan jamak perempuan jarang dipakai sehari-hari.",
+ blocks:[
+ {h:"Kata ganti berdiri sendiri",rows:[["أنا","ana","saya"],["إنتَ","inta","kamu (laki-laki)"],["إنتِ","inti","kamu (perempuan)"],["هو","huwa / hū","dia (laki-laki)"],["هي","hiya / hī","dia (perempuan)"],["إحنا / حنّا","iḥna / ḥinna","kami, kita"],["إنتو / إنتم","intu / intum","kalian"],["هم","hum","mereka"]],
+  note:"إحنا dipakai di Hijazi (Makkah, Jeddah), حنّا khas Najdi (Riyadh)."},
+ {h:"Akhiran kepemilikan (contoh: كتاب = buku)",rows:[["كتابي","kitābi","bukuku"],["كتابَك","kitābak","bukumu (lk)"],["كتابِك / كتابِچ","kitābik / kitābich","bukumu (pr)"],["كتابه","kitābah","bukunya (lk)"],["كتابها","kitābha","bukunya (pr)"],["كتابنا","kitābna","buku kami"],["كتابكم","kitābkum","buku kalian"],["كتابهم","kitābhum","buku mereka"]]},
+ {h:"Kata milik khas Saudi: حقّ",rows:[["هذا الجوال حقّي.","hādha al-jawwāl ḥaggi","HP ini punya saya."],["السيارة حقّت مين؟","as-sayyāra ḥaggat mīn?","Mobil ini punya siapa?"]]},
+ {h:"Contoh kalimat",rows:[["أنا من إندونيسيا.","ana min indonīsya","Saya dari Indonesia."],["وش اسمك؟","wesh ismak?","Siapa namamu? (Najdi)"],["إيش اسمك؟","ēsh ismak?","Siapa namamu? (Hijazi)"],["إحنا طلاب في بداية.","iḥna ṭullāb fi bidāya","Kami murid di Bidayah."],["بيتهم قريب من المسجد.","bēthum garīb min al-masjid","Rumah mereka dekat masjid."]]}],
+ quiz:[
+ ["Kata ganti \"kami\" khas Najdi adalah …",["حنّا","نحن","هم","إنتو"]],
+ ["Arti كتابها adalah …",["bukunya (perempuan)","bukuku","buku kami","bukumu"]],
+ ["\"HP ini punya saya\" → هذا الجوال …",["حقّي","حقّه","حقّك","حقّها"]],
+ ["إنتِ dipakai untuk berbicara kepada …",["satu perempuan","satu laki-laki","banyak orang","diri sendiri"]],
+ ["\"Siapa namamu?\" dalam dialek Hijazi adalah …",["إيش اسمك؟","كيف اسمك؟","متى اسمك؟","وين اسمك؟"]]]},
+{t:"Fi'il Madhi, Mudhari', Amr",ar:"الأفعال",intro:"Contoh utama memakai كتب (katab, menulis). Najdi memakai akhiran -īn/-ūn (تكتبين، يكتبون); Hijazi biasanya membuangnya (تكتبي، يكتبوا).",
+ blocks:[
+ {h:"Fi'il madhi (lampau)",rows:[["أنا كتبت","ana katabt","saya menulis"],["إنتَ كتبت","inta katabt","kamu (lk) menulis"],["إنتِ كتبتي","inti katabti","kamu (pr) menulis"],["هو كتب","hū katab","dia (lk) menulis"],["هي كتبت","hī katabat","dia (pr) menulis"],["إحنا كتبنا","iḥna katabna","kami menulis"],["إنتو كتبتوا","intu katabtu","kalian menulis"],["هم كتبوا","hum katabu","mereka menulis"]]},
+ {h:"Fi'il mudhari' (sekarang)",rows:[["أنا أكتب","ana aktib","saya menulis"],["إنتَ تكتب","inta tiktib","kamu (lk) menulis"],["إنتِ تكتبين","inti tiktibīn","kamu (pr) menulis"],["هو يكتب","hū yiktib","dia (lk) menulis"],["هي تكتب","hī tiktib","dia (pr) menulis"],["إحنا نكتب","iḥna niktib","kami menulis"],["إنتو تكتبون","intu tiktibūn","kalian menulis"],["هم يكتبون","hum yiktibūn","mereka menulis"]]},
+ {h:"Penanda waktu",rows:[["أنا قاعد أكتب.","ana gā'id aktib","Saya sedang menulis. (قاعد = sedang)"],["بكتب بكرة.","baktib bukra","Saya akan menulis besok. (بـ = akan)"],["راح أكتب.","rāḥ aktib","Saya akan menulis. (راح = akan)"]],note:"Untuk perempuan قاعد menjadi قاعدة; untuk jamak menjadi قاعدين."},
+ {h:"Fi'il amr (perintah): lk / pr / jamak",rows:[["اكتب / اكتبي / اكتبوا","iktib / iktibi / iktibu","Tulislah!"],["تعال / تعالي / تعالوا","ta'āl / ta'āli / ta'ālu","Kemarilah!"],["روح / روحي / روحوا","rūḥ / rūḥi / rūḥu","Pergilah!"],["خذ / خذي / خذوا","khudh / khudhi / khudhu","Ambillah!"],["كُل / كُلي / كُلوا","kul / kuli / kulu","Makanlah!"]]},
+ {h:"Bentuk negatif",rows:[["ما كتبت الواجب.","ma katabt al-wājib","Saya tidak menulis PR."],["ما أفهم.","ma afham","Saya tidak paham."],["لا تكتب هنا!","la tiktib hina","Jangan menulis di sini!"]]},
+ {h:"Kata kerja sehari-hari (madhi – mudhari' – amr)",rows:[["راح – يروح – روح","rāḥ – yrūḥ – rūḥ","pergi"],["جا – يجي – تعال","jā – yiji – ta'āl","datang"],["أكل – ياكل – كُل","akal – yākil – kul","makan"],["شرب – يشرب – اشرب","shirib – yishrab – ishrab","minum"],["شاف – يشوف – شوف","shāf – yshūf – shūf","melihat"],["قال – يقول – قول","gāl – ygūl – gūl","berkata"],["سوّى – يسوّي – سوّ","sawwa – ysawwi – saww","membuat, melakukan"],["بغى – يبغى","bigha – yibgha","mau, ingin"]]}],
+ quiz:[
+ ["\"Saya sedang menulis\" adalah …",["أنا قاعد أكتب","أنا كتبت","اكتب","ما أكتب"]],
+ ["Perintah \"Kemarilah!\" kepada perempuan adalah …",["تعالي","تعال","تعالوا","تجي"]],
+ ["Arti كتبنا adalah …",["kami menulis","mereka menulis","kalian menulis","saya menulis"]],
+ ["\"Saya tidak paham\" adalah …",["ما أفهم","لا تفهم","فهمت","راح أفهم"]],
+ ["Arti يبغى adalah …",["mau, ingin","pergi","melihat","tidur"]]]},
+{t:"Mufrad, Mutsanna, Jamak",ar:"المفرد والجمع",intro:"Ammiyah memakai akhiran -ēn untuk dua, -īn untuk jamak laki-laki, -āt untuk jamak perempuan, ditambah jamak taksir yang perlu dihafal.",
+ blocks:[
+ {h:"Mutsanna (dua): tambah ـين",rows:[["كتاب ← كتابين","kitābēn","dua buku"],["يوم ← يومين","yōmēn","dua hari"],["سنة ← سنتين","sanatēn","dua tahun"],["ساعة ← ساعتين","sā'atēn","dua jam"]],note:"Kata berakhiran ة berubah menjadi ت sebelum ـين."},
+ {h:"Jamak laki-laki: ـين · Jamak perempuan: ـات",rows:[["مدرّس ← مدرّسين","mudarrisīn","guru-guru"],["موظّف ← موظّفين","muwaẓẓafīn","karyawan-karyawan"],["مدرّسة ← مدرّسات","mudarrisāt","guru-guru (pr)"],["سيّارة ← سيّارات","sayyārāt","mobil-mobil"],["جوّال ← جوّالات","jawwālāt","HP-HP"]]},
+ {h:"Jamak taksir",rows:[["كتاب ← كتب","kitāb – kutub","buku"],["بيت ← بيوت","bēt – buyūt","rumah"],["ولد ← عيال","walad – 'yāl","anak"],["رجّال ← رجاجيل","rajjāl – rajājīl","laki-laki"],["حرمة ← حريم","ḥurma – ḥarīm","perempuan"],["صاحب ← أصحاب","ṣāḥib – aṣḥāb","teman"],["قلم ← أقلام","galam – aglām","pulpen"]]},
+ {h:"Aturan bilangan",rows:[["كتاب واحد","kitāb wāḥid","1 → mufrad + واحد"],["كتابين","kitābēn","2 → mutsanna"],["ثلاث كتب","thalāth kutub","3–10 → bilangan + jamak"],["عشرين كتاب","'ishrīn kitāb","11 ke atas → bilangan + mufrad"]]}],
+ quiz:[
+ ["Bentuk dua (mutsanna) dari سنة adalah …",["سنتين","سنات","سنوات","سنتان"]],
+ ["Jamak مدرّس dalam ammiyah adalah …",["مدرّسين","مدرّسون","مدارس","مدرّسات"]],
+ ["Jamak dari بيت adalah …",["بيوت","بيتات","بيتين","أبيات"]],
+ ["\"Tiga buku\" adalah …",["ثلاث كتب","ثلاث كتاب","ثلاث كتابين","كتاب ثلاثة"]],
+ ["\"Dua puluh buku\" adalah …",["عشرين كتاب","عشرين كتب","عشرين كتابين","كتب عشرين"]]]},
+{t:"Huruf Jar (Kata Depan)",ar:"حروف الجر",intro:"Dalam ammiyah, إلى (ke) jarang dipakai. Penggantinya لـ atau على: رحت للسوق = saya pergi ke pasar.",
+ blocks:[
+ {h:"Huruf jar utama",rows:[["في · أنا في البيت.","fi","di · Saya di rumah."],["من · جيت من الرياض.","min","dari · Saya datang dari Riyadh."],["لـ · هذي الهدية لك.","li","untuk · Hadiah ini untukmu."],["على · الجوال على الطاولة.","'ala","di atas · HP di atas meja."],["مع · رحت مع صاحبي.","ma'","bersama · Saya pergi dengan temanku."],["بـ · رحت بالسيارة.","bi","dengan (alat) · Saya pergi naik mobil."],["عن · تكلّمنا عن الدرس.","'an","tentang · Kami bicara tentang pelajaran."],["عند · أنا عند خالي.","'ind","di tempat · Saya di rumah paman."],["لين · انتظرني لين أجي.","lēn","sampai · Tunggu aku sampai aku datang."]]},
+ {h:"Ungkapan penting",rows:[["عندي سيارة.","'indi sayyāra","Saya punya mobil."],["ما عندي وقت.","ma 'indi wagt","Saya tidak punya waktu."],["فيه مطعم قريب؟","fīh maṭ'am garīb?","Ada restoran dekat sini?"],["معك فلوس؟","ma'ak flūs?","Kamu bawa uang?"]]},
+ {h:"Keterangan tempat",rows:[["فوق","fōg","di atas"],["تحت","taḥt","di bawah"],["جنب","jamb","di samping"],["قدّام","giddām","di depan"],["ورا","wara","di belakang"],["بين","bēn","di antara"]]}],
+ quiz:[
+ ["\"Saya punya mobil\" adalah … سيارة",["عندي","من","عن","فوق"]],
+ ["Kata \"sampai\" dalam ammiyah Saudi adalah …",["لين","فوق","جنب","عند"]],
+ ["\"Ada restoran dekat sini?\" adalah …",["فيه مطعم قريب؟","عندك مطعم؟","من مطعم قريب؟","مع مطعم قريب؟"]],
+ ["Arti قدّام adalah …",["di depan","di belakang","di bawah","di samping"]],
+ ["\"Saya pergi naik mobil\" adalah …",["رحت بالسيارة","رحت عن السيارة","رحت لين السيارة","رحت تحت السيارة"]]]},
+{t:"Kalimat Aktif dan Pasif",ar:"المعلوم والمجهول",intro:"Dalam ammiyah Saudi, pasif dibentuk dengan pola انفعل: tambahkan انـ di depan kata kerja. Fi'il pasif mengikuti jenis subjek barunya.",
+ blocks:[
+ {h:"Pola pembentukan",rows:[["كسر ← انكسر","inkasar","pecah, dipecahkan"],["فتح ← انفتح","infataḥ","terbuka, dibuka"],["سرق ← انسرق","insarag","dicuri"],["كتب ← انكتب","inkatab","ditulis"],["طبخ ← انطبخ","inṭabakh","dimasak"],["باع ← انباع","inbā'","terjual"]]},
+ {h:"Aktif → pasif",rows:[["أحمد كسر الكاس. ← الكاس انكسر.","","Ahmad memecahkan gelas → Gelasnya pecah."],["الحارس فتح الباب. ← الباب انفتح.","","Satpam membuka pintu → Pintunya terbuka."],["واحد سرق سيارتي. ← سيارتي انسرقت.","","Seseorang mencuri mobilku → Mobilku dicuri."],["التاجر باع البيت. ← البيت انباع.","","Pedagang menjual rumah → Rumahnya terjual."]],note:"السيارة perempuan → انسرقت (pakai ت). الباب laki-laki → انفتح."},
+ {h:"Ungkapan sehari-hari",rows:[["الجوال انكسر!","al-jawwāl inkasar","HP-nya pecah!"],["المحل انقفل.","al-maḥall ingafal","Tokonya sudah tutup."],["الأكل ما ينّاكل.","al-akl ma yinnākil","Makanannya tidak bisa dimakan."]]}],
+ quiz:[
+ ["Pola kalimat pasif dalam ammiyah Saudi adalah …",["انفعل","فعّل","فاعل","استفعل"]],
+ ["Bentuk pasif dari الحارس فتح الباب adalah …",["الباب انفتح","الباب فتح","الحارس انفتح","الباب فتحت"]],
+ ["Arti انسرق adalah …",["dicuri","mencuri","membuka","dijual"]],
+ ["\"Mobilnya terjual\" → السيارة …",["انباعت","انباع","باعت","تبيع"]],
+ ["Arti الأكل ما ينّاكل adalah …",["Makanannya tidak bisa dimakan","Saya tidak makan","Makanannya enak","Jangan makan"]]]}
+]};
+
+// fushah rows: [arab, "", arti] ; sentences: [arab, arti, kind]
+const v=a=>a.map(([x,y])=>[x,"",y]);
+const FUSHAH={name:"Muhadatsah Fushah",ar:"الفصحى",items:[
+{t:"Ungkapan Diskusi",ar:"عِبَارَاتُ النِّقَاشِ",intro:"Ungkapan-ungkapan ini dipakai di semua materi muhadatsah untuk menyampaikan pendapat, setuju, menolak, dan menyimpulkan.",
+ blocks:[{h:"Ungkapan berdiskusi",rows:v([["فِي رَأْيِي ...","Menurut pendapat saya ..."],["مِنْ وِجْهَةِ نَظَرِي ...","Dari sudut pandang saya ..."],["أَعْتَقِدُ أَنَّ ...","Saya yakin bahwa ..."],["أَظُنُّ أَنَّ ...","Saya kira bahwa ..."],["أُوَافِقُكَ الرَّأْيَ","Saya setuju denganmu"],["لَا أُوَافِقُ عَلَى ذَلِكَ","Saya tidak setuju dengan itu"],["أُؤَيِّدُ هَذِهِ الفِكْرَةَ","Saya mendukung ide ini"],["أُعَارِضُ هَذِهِ الفِكْرَةَ","Saya menentang ide ini"],["هَذَا صَحِيحٌ، وَلَكِنْ ...","Itu benar, tetapi ..."],["أَخْتَلِفُ مَعَكَ","Saya berbeda pendapat denganmu"],["السَّبَبُ هُوَ أَنَّ ...","Alasannya adalah ..."],["عَلَى سَبِيلِ المِثَالِ","Sebagai contoh"],["بِالإِضَافَةِ إِلَى ذَلِكَ","Selain itu"],["مِنْ نَاحِيَةٍ أُخْرَى","Di sisi lain"],["لِذَلِكَ","Oleh karena itu"],["مَا رَأْيُكَ؟","Bagaimana pendapatmu?"],["هَلْ يُمْكِنُكَ أَنْ تُوَضِّحَ؟","Bisakah kamu menjelaskan?"],["أُرِيدُ أَنْ أُضِيفَ ...","Saya ingin menambahkan ..."],["فِي الخِتَامِ ...","Sebagai penutup ..."],["خُلَاصَةُ القَوْلِ ...","Kesimpulannya ..."]])}],
+ quiz:[
+ ["Arti فِي رَأْيِي adalah …",["Menurut pendapat saya","Saya tidak setuju","Sebagai contoh","Oleh karena itu"]],
+ ["\"Saya setuju denganmu\" adalah …",["أُوَافِقُكَ الرَّأْيَ","أَخْتَلِفُ مَعَكَ","مَا رَأْيُكَ؟","فِي الخِتَامِ"]],
+ ["Arti عَلَى سَبِيلِ المِثَالِ adalah …",["Sebagai contoh","Di sisi lain","Selain itu","Kesimpulannya"]],
+ ["\"Bagaimana pendapatmu?\" adalah …",["مَا رَأْيُكَ؟","لِذَلِكَ","أَظُنُّ أَنَّ","مِنْ نَاحِيَةٍ أُخْرَى"]],
+ ["Arti لِذَلِكَ adalah …",["Oleh karena itu","Tetapi","Menurut saya","Selain itu"]]]},
+{t:"Gaji Ideal Seorang Guru",ar:"كَمْ يَنْبَغِي أَنْ يَكُونَ رَاتِبُ المُعَلِّمِ؟",intro:"Berapa idealnya gaji seorang guru? Pelajari kosakata, latih contoh kalimat, lalu diskusikan pertanyaannya.",
+ blocks:[
+ {h:"Kosakata",rows:v([["رَاتِبٌ ج رَوَاتِبُ","gaji"],["مُعَلِّمٌ / مُدَرِّسٌ","guru"],["مَدْرَسَةٌ ج مَدَارِسُ","sekolah"],["الاحْتِيَاجَاتُ اليَوْمِيَّةُ","kebutuhan harian"],["مُدِيرُ المَدْرَسَةِ","kepala sekolah"],["طَالِبٌ ج طُلَّابٌ","siswa"],["أُجْرَةٌ","upah"],["دَخْلٌ","pendapatan"],["مُكَافَأَةٌ","bonus, insentif"],["عِلَاوَةٌ","tunjangan"],["الحَدُّ الأَدْنَى لِلْأُجُورِ","upah minimum"],["تَكَالِيفُ المَعِيشَةِ","biaya hidup"],["غَلَاءُ الأَسْعَارِ","mahalnya harga"],["زِيَادَةُ الرَّاتِبِ","kenaikan gaji"],["مُرْتَفِعٌ / مُنْخَفِضٌ","tinggi / rendah"],["كَافٍ / غَيْرُ كَافٍ","cukup / tidak cukup"],["عَادِلٌ","adil"],["مِهْنَةٌ","profesi"],["وَظِيفَةٌ","pekerjaan, jabatan"],["خِبْرَةٌ","pengalaman"],["شَهَادَةٌ","ijazah, sertifikat"],["جَوْدَةُ التَّعْلِيمِ","kualitas pendidikan"],["الحُكُومَةُ","pemerintah"],["وِزَارَةُ التَّرْبِيَةِ وَالتَّعْلِيمِ","kementerian pendidikan"],["مِيزَانِيَّةٌ","anggaran"],["مَدْرَسَةٌ حُكُومِيَّةٌ / خَاصَّةٌ","sekolah negeri / swasta"],["مُعَلِّمٌ مُتَعَاقِدٌ","guru honorer / kontrak"],["عَمَلٌ إِضَافِيٌّ","pekerjaan sampingan"],["أُسْرَةٌ","keluarga"],["إِيجَارُ البَيْتِ","sewa rumah"],["المُوَاصَلَاتُ","transportasi"],["رَفَاهِيَةٌ","kesejahteraan"],["تَقْدِيرٌ","penghargaan"],["يَسْتَحِقُّ","layak mendapatkan"],["شَهْرِيًّا","per bulan"],["مِلْيُونُ رُوبِيَّةٍ","satu juta rupiah"],["كَرَامَةٌ","martabat"]])},
+ {h:"Contoh kalimat",sent:[["أَرَى أَنَّ رَاتِبَ المُعَلِّمِ يَجِبُ أَنْ يَكْفِيَ احْتِيَاجَاتِ أُسْرَتِهِ.","Saya berpendapat gaji guru harus mencukupi kebutuhan keluarganya.","pro"],["المُعَلِّمُ يَبْنِي الأَجْيَالَ، فَهُوَ يَسْتَحِقُّ رَاتِبًا مُرْتَفِعًا.","Guru membangun generasi, maka ia layak mendapat gaji tinggi.","pro"],["إِذَا كَانَ الرَّاتِبُ قَلِيلًا، يَبْحَثُ المُعَلِّمُ عَنْ عَمَلٍ إِضَافِيٍّ.","Jika gajinya kecil, guru akan mencari pekerjaan sampingan.","pro"],["لَكِنَّ مِيزَانِيَّةَ المَدَارِسِ مَحْدُودَةٌ.","Tetapi anggaran sekolah terbatas.","kontra"],["فِي رَأْيِي، الرَّاتِبُ المِثَالِيُّ عَشَرَةُ مَلَايِينِ رُوبِيَّةٍ شَهْرِيًّا.","Menurut saya, gaji idealnya sepuluh juta rupiah per bulan.","opini"]]},
+ {h:"Pertanyaan diskusi",sent:[["كَمْ يَنْبَغِي أَنْ يَكُونَ رَاتِبُ المُعَلِّمِ فِي رَأْيِكَ؟","Menurutmu, berapa seharusnya gaji seorang guru?"],["هَلْ رَاتِبُ المُعَلِّمِ فِي إِنْدُونِيسِيَا كَافٍ؟","Apakah gaji guru di Indonesia sudah cukup?"],["هَلْ يُؤَثِّرُ الرَّاتِبُ عَلَى جَوْدَةِ التَّعْلِيمِ؟","Apakah gaji memengaruhi kualitas pendidikan?"],["مَنِ المَسْؤُولُ عَنْ رَفَاهِيَةِ المُعَلِّمِ: الحُكُومَةُ أَمِ المَدْرَسَةُ؟","Siapa yang bertanggung jawab atas kesejahteraan guru: pemerintah atau sekolah?"],["هَلْ يَجِبُ أَنْ يَكُونَ رَاتِبُ المُعَلِّمِ مِثْلَ رَاتِبِ الطَّبِيبِ؟","Haruskah gaji guru setara dengan gaji dokter?"]]}],
+ quiz:[
+ ["Arti رَاتِبٌ adalah …",["gaji","guru","sekolah","pajak"]],
+ ["\"Kepala sekolah\" adalah …",["مُدِيرُ المَدْرَسَةِ","مُعَلِّمٌ مُتَعَاقِدٌ","طَالِبٌ","وِزَارَةُ التَّعْلِيمِ"]],
+ ["Arti تَكَالِيفُ المَعِيشَةِ adalah …",["biaya hidup","kenaikan gaji","kebutuhan harian","upah minimum"]],
+ ["Bentuk jamak رَاتِبٌ adalah …",["رَوَاتِبُ","رَاتِبَاتٌ","رُتَبٌ","رَوَاتِيبُ"]],
+ ["Arti مُعَلِّمٌ مُتَعَاقِدٌ adalah …",["guru honorer / kontrak","kepala sekolah","guru senior","guru privat"]]]},
+{t:"AI untuk Belajar",ar:"هَلْ يَجُوزُ لِلطُّلَّابِ اسْتِخْدَامُ الذَّكَاءِ الاصْطِنَاعِيِّ فِي التَّعَلُّمِ؟",intro:"Bolehkah siswa menggunakan AI untuk belajar? Kumpulkan argumen pro dan kontra dengan kosakata berikut.",
+ blocks:[
+ {h:"Kosakata",rows:v([["الذَّكَاءُ الاصْطِنَاعِيُّ","kecerdasan buatan (AI)"],["اسْتِخْدَامٌ","penggunaan"],["تَعَلُّمٌ","belajar, pembelajaran"],["تِكْنُولُوجِيَا","teknologi"],["حَاسُوبٌ","komputer"],["هَاتِفٌ ذَكِيٌّ","ponsel pintar"],["الإِنْتَرْنِت","internet"],["تَطْبِيقٌ","aplikasi"],["بَرْنَامَجٌ","program"],["أَدَاةٌ ج أَدَوَاتٌ","alat"],["مُسَاعِدٌ","asisten"],["مَعْلُومَاتٌ","informasi"],["بَحْثٌ","pencarian, riset"],["مَصْدَرٌ ج مَصَادِرُ","sumber"],["وَاجِبٌ مَنْزِلِيٌّ","pekerjaan rumah (PR)"],["غِشٌّ","kecurangan, menyontek"],["انْتِحَالٌ","plagiarisme"],["الاعْتِمَادُ عَلَى","ketergantungan pada"],["كَسَلٌ","kemalasan"],["التَّفْكِيرُ النَّقْدِيُّ","berpikir kritis"],["إِبْدَاعٌ","kreativitas"],["مَهَارَةٌ ج مَهَارَاتٌ","keterampilan"],["فَائِدَةٌ ج فَوَائِدُ","manfaat"],["ضَرَرٌ ج أَضْرَارٌ","bahaya, kerugian"],["إِيجَابِيَّاتٌ / سَلْبِيَّاتٌ","sisi positif / negatif"],["سَرِيعٌ","cepat"],["سُهُولَةٌ","kemudahan"],["دَقِيقٌ","akurat"],["خَطَأٌ ج أَخْطَاءٌ","kesalahan"],["مُرَاقَبَةٌ","pengawasan"],["قَوَاعِدُ / ضَوَابِطُ","aturan"],["أَخْلَاقِيَّاتٌ","etika"],["مَسْمُوحٌ / مَمْنُوعٌ","diperbolehkan / dilarang"],["المُسْتَقْبَلُ","masa depan"],["يَبْحَثُ عَنْ","mencari"],["يَنْسَخُ","menyalin"],["يَفْهَمُ","memahami"],["بِحِكْمَةٍ","dengan bijak"]])},
+ {h:"Contoh kalimat",sent:[["الذَّكَاءُ الاصْطِنَاعِيُّ أَدَاةٌ مُفِيدَةٌ إِذَا اسْتَخْدَمْنَاهُ بِحِكْمَةٍ.","AI adalah alat yang bermanfaat jika kita menggunakannya dengan bijak.","pro"],["يُسَاعِدُ الطُّلَّابَ عَلَى فَهْمِ الدُّرُوسِ الصَّعْبَةِ.","AI membantu siswa memahami pelajaran yang sulit.","pro"],["أَخْشَى أَنْ يَعْتَمِدَ الطُّلَّابُ عَلَيْهِ فِي كُلِّ شَيْءٍ.","Saya khawatir siswa akan bergantung padanya dalam segala hal.","kontra"],["نَسْخُ الإِجَابَاتِ مِنَ الذَّكَاءِ الاصْطِنَاعِيِّ نَوْعٌ مِنَ الغِشِّ.","Menyalin jawaban dari AI adalah salah satu bentuk kecurangan.","kontra"],["يَجِبُ أَنْ تَضَعَ المَدْرَسَةُ قَوَاعِدَ وَاضِحَةً لِاسْتِخْدَامِهِ.","Sekolah harus membuat aturan yang jelas untuk penggunaannya.","opini"]]},
+ {h:"Pertanyaan diskusi",sent:[["هَلْ تَسْتَخْدِمُ الذَّكَاءَ الاصْطِنَاعِيَّ فِي دِرَاسَتِكَ؟ كَيْفَ؟","Apakah kamu menggunakan AI dalam belajar? Bagaimana caranya?"],["مَا فَوَائِدُ الذَّكَاءِ الاصْطِنَاعِيِّ لِلطُّلَّابِ؟","Apa saja manfaat AI bagi siswa?"],["هَلْ يَجْعَلُ الذَّكَاءُ الاصْطِنَاعِيُّ الطُّلَّابَ كُسَالَى؟","Apakah AI membuat siswa menjadi malas?"],["هَلِ اسْتِخْدَامُهُ فِي الوَاجِبَاتِ غِشٌّ؟","Apakah menggunakannya untuk tugas termasuk curang?"],["مَا القَوَاعِدُ الَّتِي يَجِبُ أَنْ تَضَعَهَا المَدْرَسَةُ؟","Aturan apa yang harus dibuat oleh sekolah?"]]}],
+ quiz:[
+ ["Arti الذَّكَاءُ الاصْطِنَاعِيُّ adalah …",["kecerdasan buatan (AI)","teknologi","komputer","internet"]],
+ ["\"Kecurangan / menyontek\" adalah …",["غِشٌّ","إِبْدَاعٌ","مَهَارَةٌ","بَحْثٌ"]],
+ ["Arti التَّفْكِيرُ النَّقْدِيُّ adalah …",["berpikir kritis","kreativitas","ketergantungan","pengawasan"]],
+ ["Lawan kata مَسْمُوحٌ adalah …",["مَمْنُوعٌ","سَرِيعٌ","دَقِيقٌ","مُسَاعِدٌ"]],
+ ["\"Dengan bijak\" adalah …",["بِحِكْمَةٍ","بِسُرْعَةٍ","بِسُهُولَةٍ","بِكَسَلٍ"]]]},
+{t:"Sanksi bagi Pelaku Bullying",ar:"هَلْ يَجِبُ مُعَاقَبَةُ المُتَنَمِّرِينَ عُقُوبَةً شَدِيدَةً؟",intro:"Haruskah pelaku bullying di sekolah dikenai sanksi berat? Bahas dari sisi korban, pelaku, dan sekolah.",
+ blocks:[
+ {h:"Kosakata",rows:v([["التَّنَمُّرُ","perundungan (bullying)"],["مُتَنَمِّرٌ","pelaku bullying"],["ضَحِيَّةٌ ج ضَحَايَا","korban"],["عُقُوبَةٌ ج عُقُوبَاتٌ","sanksi, hukuman"],["عُقُوبَةٌ شَدِيدَةٌ / خَفِيفَةٌ","sanksi berat / ringan"],["يُعَاقِبُ","menghukum"],["الفَصْلُ مِنَ المَدْرَسَةِ","dikeluarkan dari sekolah"],["الإِيقَافُ المُؤَقَّتُ","skorsing"],["إِنْذَارٌ","peringatan"],["عُنْفٌ","kekerasan"],["عُنْفٌ جَسَدِيٌّ / لَفْظِيٌّ","kekerasan fisik / verbal"],["التَّنَمُّرُ الإِلِكْتُرُونِيُّ","perundungan siber"],["إِهَانَةٌ","penghinaan"],["سُخْرِيَةٌ","ejekan"],["ضَرْبٌ","pemukulan"],["تَهْدِيدٌ","ancaman"],["خَوْفٌ","rasa takut"],["الصِّحَّةُ النَّفْسِيَّةُ","kesehatan mental"],["الثِّقَةُ بِالنَّفْسِ","percaya diri"],["اكْتِئَابٌ","depresi"],["أَوْلِيَاءُ الأُمُورِ","orang tua / wali murid"],["المُرْشِدُ الطُّلَّابِيُّ","guru BK"],["إِدَارَةُ المَدْرَسَةِ","pihak sekolah"],["قَانُونٌ","undang-undang"],["حِمَايَةٌ","perlindungan"],["وِقَايَةٌ","pencegahan"],["تَوْعِيَةٌ","penyadaran, sosialisasi"],["تَرْبِيَةٌ","pendidikan karakter"],["رَادِعٌ","efek jera"],["عِلَاجٌ","penanganan, pemulihan"],["إِصْلَاحٌ","perbaikan"],["يَعْتَذِرُ","meminta maaf"],["انْتِقَامٌ","balas dendam"],["ظَاهِرَةٌ","fenomena"],["سُلُوكٌ","perilaku"],["عَدْلٌ","keadilan"],["فُرْصَةٌ ثَانِيَةٌ","kesempatan kedua"],["مَسْؤُولِيَّةٌ","tanggung jawab"]])},
+ {h:"Contoh kalimat",sent:[["العُقُوبَةُ الشَّدِيدَةُ تَكُونُ رَادِعًا لِغَيْرِهِ.","Sanksi berat menjadi efek jera bagi yang lain.","pro"],["الضَّحِيَّةُ تُعَانِي نَفْسِيًّا لِمُدَّةٍ طَوِيلَةٍ.","Korban menderita secara mental dalam waktu yang lama.","pro"],["لَكِنَّ المُتَنَمِّرَ أَيْضًا يَحْتَاجُ إِلَى تَرْبِيَةٍ وَعِلَاجٍ.","Tetapi pelaku juga membutuhkan pendidikan dan penanganan.","kontra"],["فَصْلُ الطَّالِبِ لَا يَحُلُّ المُشْكِلَةَ دَائِمًا.","Mengeluarkan siswa tidak selalu menyelesaikan masalah.","kontra"],["الوِقَايَةُ خَيْرٌ مِنَ العِلَاجِ.","Mencegah lebih baik daripada mengobati.","opini"]]},
+ {h:"Pertanyaan diskusi",sent:[["مَا أَسْبَابُ التَّنَمُّرِ فِي المَدَارِسِ؟","Apa penyebab bullying di sekolah?"],["هَلِ العُقُوبَةُ الشَّدِيدَةُ تَحُلُّ المُشْكِلَةَ؟","Apakah sanksi berat menyelesaikan masalah?"],["مَا العُقُوبَةُ المُنَاسِبَةُ لِلْمُتَنَمِّرِ؟","Sanksi apa yang pantas bagi pelaku bullying?"],["كَيْفَ نُسَاعِدُ ضَحِيَّةَ التَّنَمُّرِ؟","Bagaimana cara kita membantu korban bullying?"],["مَا دَوْرُ الأُسْرَةِ فِي مَنْعِ التَّنَمُّرِ؟","Apa peran keluarga dalam mencegah bullying?"]]}],
+ quiz:[
+ ["Arti ضَحِيَّةٌ adalah …",["korban","pelaku","ancaman","hukuman"]],
+ ["\"Pelaku bullying\" adalah …",["مُتَنَمِّرٌ","مُرْشِدٌ","ضَحِيَّةٌ","قَانُونٌ"]],
+ ["Arti عُقُوبَةٌ شَدِيدَةٌ adalah …",["sanksi berat","sanksi ringan","peringatan","skorsing"]],
+ ["\"Pencegahan\" adalah …",["وِقَايَةٌ","عِلَاجٌ","انْتِقَامٌ","إِهَانَةٌ"]],
+ ["Arti الوِقَايَةُ خَيْرٌ مِنَ العِلَاجِ adalah …",["Mencegah lebih baik daripada mengobati","Hukuman harus adil","Korban butuh pertolongan","Pelaku harus meminta maaf"]]]},
+{t:"Sekolah Gratis dari Pemerintah",ar:"هَلْ يَجِبُ عَلَى الحُكُومَةِ أَنْ تَجْعَلَ التَّعْلِيمَ مَجَّانِيًّا؟",intro:"Haruskah sekolah digratiskan oleh pemerintah? Diskusikan soal hak, biaya, dan kualitas pendidikan.",
+ blocks:[
+ {h:"Kosakata",rows:v([["مَجَّانِيٌّ","gratis"],["التَّعْلِيمُ","pendidikan"],["الحُكُومَةُ","pemerintah"],["الدَّوْلَةُ","negara"],["الرُّسُومُ الدِّرَاسِيَّةُ","biaya sekolah, SPP"],["تَكْلِفَةٌ ج تَكَالِيفُ","biaya"],["مِيزَانِيَّةُ الدَّوْلَةِ","anggaran negara"],["ضَرِيبَةٌ ج ضَرَائِبُ","pajak"],["دَعْمٌ","subsidi, dukungan"],["مِنْحَةٌ دِرَاسِيَّةٌ","beasiswa"],["فَقِيرٌ ج فُقَرَاءُ","miskin"],["غَنِيٌّ ج أَغْنِيَاءُ","kaya"],["الفَقْرُ","kemiskinan"],["فُرْصَةٌ ج فُرَصٌ","kesempatan"],["تَكَافُؤُ الفُرَصِ","kesetaraan kesempatan"],["مُسَاوَاةٌ","kesetaraan"],["حَقٌّ ج حُقُوقٌ","hak"],["وَاجِبٌ","kewajiban"],["التَّعْلِيمُ الإِلْزَامِيُّ","wajib belajar"],["جَوْدَةٌ","kualitas"],["مَرَافِقُ","fasilitas"],["الكُتُبُ المَدْرَسِيَّةُ","buku pelajaran"],["الزِّيُّ المَدْرَسِيُّ","seragam sekolah"],["الأُمِّيَّةُ","buta huruf"],["التَّسَرُّبُ مِنَ المَدْرَسَةِ","putus sekolah"],["البَطَالَةُ","pengangguran"],["الاقْتِصَادُ","ekonomi"],["التَّنْمِيَةُ","pembangunan"],["مُوَاطِنٌ ج مُوَاطِنُونَ","warga negara"],["عِبْءٌ","beban"],["فَسَادٌ","korupsi"],["شَفَّافِيَّةٌ","transparansi"],["الجَامِعَةُ","universitas"],["المَرْحَلَةُ الابْتِدَائِيَّةُ","jenjang SD"],["المَرْحَلَةُ الثَّانَوِيَّةُ","jenjang SMA"],["يَتَحَمَّلُ","menanggung"],["يَدْفَعُ","membayar"],["جِيلٌ ج أَجْيَالٌ","generasi"],["بَدِيلٌ","alternatif"]])},
+ {h:"Contoh kalimat",sent:[["التَّعْلِيمُ حَقٌّ لِكُلِّ طِفْلٍ، غَنِيًّا كَانَ أَوْ فَقِيرًا.","Pendidikan adalah hak setiap anak, kaya maupun miskin.","pro"],["التَّعْلِيمُ المَجَّانِيُّ يُقَلِّلُ التَّسَرُّبَ مِنَ المَدَارِسِ.","Pendidikan gratis mengurangi angka putus sekolah.","pro"],["لَيْسَ هُنَاكَ شَيْءٌ مَجَّانِيٌّ، فَالمُوَاطِنُ يَدْفَعُ الضَّرَائِبَ.","Tidak ada yang benar-benar gratis, karena warga membayar pajak.","kontra"],["أَخْشَى أَنْ تَنْخَفِضَ جَوْدَةُ التَّعْلِيمِ.","Saya khawatir kualitas pendidikan akan menurun.","kontra"],["الأَفْضَلُ أَنْ تُعْطِيَ الحُكُومَةُ مِنَحًا لِلْفُقَرَاءِ.","Lebih baik pemerintah memberi beasiswa kepada yang tidak mampu.","opini"]]},
+ {h:"Pertanyaan diskusi",sent:[["هَلِ التَّعْلِيمُ حَقٌّ لِكُلِّ مُوَاطِنٍ؟","Apakah pendidikan hak setiap warga negara?"],["هَلْ تَسْتَطِيعُ الحُكُومَةُ أَنْ تَتَحَمَّلَ تَكَالِيفَ التَّعْلِيمِ المَجَّانِيِّ؟","Mampukah pemerintah menanggung biaya pendidikan gratis?"],["هَلْ يُؤَثِّرُ التَّعْلِيمُ المَجَّانِيُّ عَلَى جَوْدَةِ التَّعْلِيمِ؟","Apakah pendidikan gratis memengaruhi kualitasnya?"],["هَلْ يَجِبُ أَنْ تَكُونَ الجَامِعَةُ مَجَّانِيَّةً أَيْضًا؟","Haruskah universitas juga gratis?"],["أَيُّهُمَا أَفْضَلُ: تَعْلِيمٌ مَجَّانِيٌّ لِلْجَمِيعِ أَمْ مِنَحٌ لِلْفُقَرَاءِ؟","Mana yang lebih baik: gratis untuk semua atau beasiswa untuk yang tidak mampu?"]]}],
+ quiz:[
+ ["Arti مَجَّانِيٌّ adalah …",["gratis","mahal","wajib","negeri"]],
+ ["\"Beasiswa\" adalah …",["مِنْحَةٌ دِرَاسِيَّةٌ","ضَرِيبَةٌ","الرُّسُومُ الدِّرَاسِيَّةُ","عِبْءٌ"]],
+ ["Arti التَّسَرُّبُ مِنَ المَدْرَسَةِ adalah …",["putus sekolah","wajib belajar","seragam sekolah","sekolah negeri"]],
+ ["Bentuk jamak ضَرِيبَةٌ adalah …",["ضَرَائِبُ","ضَرِيبَاتٌ","ضُرُوبٌ","أَضْرَابٌ"]],
+ ["Arti الأُمِّيَّةُ adalah …",["buta huruf","kemiskinan","pengangguran","korupsi"]]]}
+]};
+
+const TRACKS={ammiyah:AMMIYAH,fushah:FUSHAH};
+const app=document.getElementById('app');
+const hasAr=s=>/[؀-ۿ]/.test(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const txt=s=>{ // wrap Arabic runs for correct font/direction
+  return esc(s).replace(/([؀-ۿ][؀-ۿً-ْ\s،؟\.\-…/]*[؀-ۿً-ْ؟])/g,'<span class="ar">$1</span>');};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LBL={pro:"Pro",kontra:"Kontra",opini:"Pendapat"};
+
+function home(){
+  app.innerHTML=`<section class="hero">
+  <svg class="bgpat" aria-hidden="true"><defs><pattern id="pt" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="20" y="20" width="40" height="40"/><rect x="20" y="20" width="40" height="40" transform="rotate(45 40 40)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg>
+  <h1>Mau belajar bahasa Arab yang mana hari ini?</h1>
+  <p>Pilih kelasmu. Setiap materi dilengkapi terjemahan Bahasa Indonesia, dan di akhir materi ada kuis pilihan ganda supaya kamu langsung tahu seberapa paham.</p>
+  <div class="doors">
+    <button class="door" data-go="ammiyah">${STAR}<span class="ar">العامية</span><b>Ammiyah Saudi</b><small>Bahasa Arab percakapan sehari-hari: dhamir, fi'il, jamak, huruf jar, aktif–pasif.</small><span class="go">Masuk kelas ammiyah</span></button>
+    <button class="door" data-go="fushah">${STAR}<span class="ar">الفصحى</span><b>Muhadatsah Fushah</b><small>Diskusi bahasa Arab baku: ungkapan berdiskusi dan empat tema muhadatsah.</small><span class="go">Masuk kelas fushah</span></button>
+  </div></section>
+  <section class="how">
+    <div><b>1. Pilih kelas</b><p>Ammiyah untuk percakapan, fushah untuk diskusi formal.</p></div>
+    <div><b>2. Pelajari materi</b><p>Baca kosakata, transliterasi, dan contoh kalimat beserta artinya.</p></div>
+    <div><b>3. Kerjakan kuis</b><p>Jawab 5 soal di akhir materi dan lihat skormu langsung.</p></div>
+  </section>`;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+}
+
+function rowsHTML(b){
+  if(b.sent) return `<div class="rows">${b.sent.map(([a,i,k])=>`<div class="row sent"><div class="ar">${esc(a)}</div><div class="id">${k?`<span class="tag t-${k}">${LBL[k]}</span>`:''}${esc(i)}</div></div>`).join('')}</div>`;
+  return `<div class="rows${b.rows.length>10?' g2':''}">${b.rows.map(([a,t,i])=>`<div class="row"><div class="ar">${esc(a)}</div><div class="id">${txt(i)}${t?`<span class="tr">${esc(t)}</span>`:''}</div></div>`).join('')}</div>`;
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function lesson(tk,idx){
+  const T=TRACKS[tk],M=T.items[idx];
+  const best=store.get('bidayah-'+tk)||{};
+  app.innerHTML=`<div class="wrap">
+  <aside class="side"><h2>${esc(T.name)}</h2>${T.items.map((m,i)=>`<button data-i="${i}" class="${i===idx?'on':''}"><span class="n">${i+1}</span><span class="t">${esc(m.t)}</span>${best[i]!=null?`<span class="done">${best[i]}/5</span>`:''}</button>`).join('')}</aside>
+  <article class="lesson">
+    <div class="lhead"><div><small>Materi ${idx+1} dari ${T.items.length}</small><h1>${esc(M.t)}</h1></div><div class="ar">${esc(M.ar)}</div></div>
+    <p class="intro">${txt(M.intro)}</p>
+    ${M.blocks.map(b=>`<section class="blk"><h3>${txt(b.h)}</h3>${rowsHTML(b)}${b.note?`<p class="note">${txt(b.note)}</p>`:''}</section>`).join('')}
+    <section class="quiz" id="quiz"><h2>Kuis Materi ${idx+1}</h2><p>Pilih satu jawaban untuk setiap soal. Jawaban langsung dinilai.</p><div id="qs"></div><div id="res"></div></section>
+  </article></div>`;
+  app.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{location.hash=tk+'-'+(+b.dataset.i+1)});
+  runQuiz(tk,idx,M.quiz);
+  window.scrollTo(0,0);
+}
+
+function runQuiz(tk,idx,quiz){
+  const qs=document.getElementById('qs'),res=document.getElementById('res');
+  let answered=0,score=0;
+  qs.innerHTML=quiz.map(([q,opts],n)=>{
+    const sh=shuffle(opts.map((o,k)=>({o,ok:k===0})));
+    return `<div class="q" data-n="${n}"><div class="qt">${n+1}. ${txt(q)}</div><div class="opts">${sh.map((x,k)=>`<button class="opt" data-ok="${x.ok?1:0}"><span class="k">${"ABCD"[k]}</span><span class="${hasAr(x.o)?'ar':''}">${esc(x.o)}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}).join('');
+  res.innerHTML=`<p class="pending">Jawab semua ${quiz.length} soal untuk melihat skormu.</p>`;
+  qs.querySelectorAll('.q').forEach(q=>{
+    const btns=q.querySelectorAll('.opt'),fb=q.querySelector('.fb');
+    btns.forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.ok==='1';
+      btns.forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});
+      if(!ok)b.classList.add('wrong');
+      fb.className='fb '+(ok?'ok':'no');
+      fb.textContent=ok?'Benar! Mumtaz.':'Belum tepat. Jawaban yang benar sudah ditandai hijau.';
+      answered++;if(ok)score++;
+      if(answered===quiz.length)finish();
+    });
+  });
+  function finish(){
+    const pct=Math.round(score/quiz.length*100);
+    const msg=pct===100?'Sempurna! Kamu sudah menguasai materi ini.':pct>=80?'Bagus sekali! Tinggal sedikit lagi.':pct>=60?'Lumayan. Coba baca ulang bagian yang salah.':'Belum cukup paham. Pelajari lagi materinya, lalu ulangi kuis.';
+    const best=store.get('bidayah-'+tk)||{};
+    if(best[idx]==null||score>best[idx]){best[idx]=score;store.set('bidayah-'+tk,best)}
+    const last=idx===TRACKS[tk].items.length-1;
+    res.innerHTML=`<div class="result"><div>Skor kamu</div><div class="big">${score} / ${quiz.length}</div><div class="meter"><i style="width:0"></i></div><p>${pct}% · ${msg}</p><button class="btn" id="again">Ulangi kuis</button>${last?'':`<button class="btn ghost" id="next">Materi berikutnya →</button>`}</div>`;
+    requestAnimationFrame(()=>{res.querySelector('.meter i').style.width=pct+'%'});
+    const side=app.querySelector(`.side button[data-i="${idx}"]`);
+    if(side){let d=side.querySelector('.done');if(!d){d=document.createElement('span');d.className='done';side.appendChild(d)}d.textContent=(best[idx])+'/5'}
+    document.getElementById('again').onclick=()=>{runQuiz(tk,idx,quiz);document.getElementById('quiz').scrollIntoView({behavior:'smooth'})};
+    const nx=document.getElementById('next');if(nx)nx.onclick=()=>{location.hash=tk+'-'+(idx+2)};
+    res.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function route(){
+  const h=location.hash.slice(1);
+  const m=h.match(/^(ammiyah|fushah)(?:-(\d+))?$/);
+  ['home','ammiyah','fushah'].forEach(k=>document.getElementById('nb-'+k).classList.toggle('on',m?m[1]===k:k==='home'));
+  if(!m)return home();
+  const n=Math.min(Math.max((+m[2]||1)-1,0),TRACKS[m[1]].items.length-1);
+  lesson(m[1],n);
+}
+document.getElementById('logo').onclick=()=>{location.hash='home'};
+document.getElementById('nb-home').onclick=()=>{location.hash='home'};
+document.getElementById('nb-ammiyah').onclick=()=>{location.hash='ammiyah'};
+document.getElementById('nb-fushah').onclick=()=>{location.hash='fushah'};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
